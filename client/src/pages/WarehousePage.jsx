@@ -31,7 +31,6 @@ import { useAuth } from "../context/AuthContext";
 import { useSettings } from "../context/SettingsContext";
 import { getErrorMessage } from "../lib/api";
 import { productService, stockService, warehouseService } from "../Services/wmsService";
-import { exportRowsToExcel } from "../utils/exporters";
 import { formatDate, formatMoney, formatNumber } from "../utils/format";
 import { can } from "../utils/permissions";
 
@@ -450,23 +449,7 @@ export default function WarehousePage() {
     }
   };
 
-  const exportProducts = () => {
-    const rows = products.map((product, index) => {
-      const totals = movementTotals.get(product.id) || { in: 0, out: 0 };
-      const productStatus = getProductStatus(product);
 
-      return {
-        Number: index + 1,
-        Product: product.name,
-        StockIn: totals.in,
-        StockOut: totals.out,
-        CurrentStock: Number(product.quantity || 0),
-        Status: productStatus.label,
-      };
-    });
-
-    exportRowsToExcel(rows, "warehouse-products.xlsx");
-  };
 
   if (!detailsOpen) {
     return (
@@ -770,13 +753,7 @@ export default function WarehousePage() {
               <option value="high">ډېر مقدار</option>
             </select>
 
-            <button
-              type="button"
-              onClick={exportProducts}
-              className="secondary-button h-11 rounded-xl px-4 py-2"
-            >
-              <FiDownload /> Export
-            </button>
+            
           </div>
 
           <div className="relative w-full lg:max-w-sm">
