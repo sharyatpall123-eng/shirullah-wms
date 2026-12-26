@@ -50,7 +50,7 @@ import Modal from "../components/ui/Modal";
 
 import { getErrorMessage } from "../lib/api";
 
-import { representativeService } from "../services/wmsService";
+import { representativeService } from "../Services/wmsService";
 
 import { formatDate, formatNumber } from "../utils/format";
 
